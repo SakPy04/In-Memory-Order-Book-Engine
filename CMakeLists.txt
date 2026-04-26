@@ -29,6 +29,16 @@ target_compile_options(orderbook_bench PRIVATE -O3 -march=native -DNDEBUG)
 add_executable(orderbook_bench_real benchmarks/bench_real_data.cpp)
 target_compile_options(orderbook_bench_real PRIVATE -O3 -march=native -DNDEBUG)
 
+# ------- Concurrent Benchmark -------
+add_executable(orderbook_bench_concurrent benchmarks/bench_concurrent.cpp)
+target_compile_options(orderbook_bench_concurrent PRIVATE -O3 -march=native -DNDEBUG -pthread)
+target_link_libraries(orderbook_bench_concurrent PRIVATE pthread)
+
+# ------- Advanced Tests -------
+add_executable(orderbook_test_advanced tests/test_advanced.cpp)
+target_compile_options(orderbook_test_advanced PRIVATE -O2 -Wall -Wextra -pthread)
+target_link_libraries(orderbook_test_advanced PRIVATE pthread)
+
 # Convenience target: run tests
 add_custom_target(run_tests
     COMMAND orderbook_tests
