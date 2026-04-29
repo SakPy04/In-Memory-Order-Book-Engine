@@ -78,4 +78,4 @@ ACID compliance verified with crash recovery tests.
 
 ## Author
 
-SakPy04 - sakshampurbey@gmail.com
+Saksham Purbey
